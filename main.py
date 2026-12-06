@@ -1,5 +1,6 @@
 import time
 import tkinter as tk
+#importit mn files
 from audio.voice_manager import VoiceManager
 from camera.camera_manager import CameraManager
 from detection.object_detector import ObjectDetector
@@ -32,8 +33,8 @@ def main() -> None:
     def shutdown_ai() -> None:
         voice_manager.enqueue_announcement("Shutting down system.", f"nav_off_{int(time.monotonic())}")
 
-    hw = HardwareControls(on_start_callback=start_ai, on_pause_callback=pause_ai, on_describe_callback=describe_ai, on_shutdown_callback=shutdown_ai)
-    app.hardware_controls = hw
+    hw=HardwareControls(on_start_callback=start_ai, on_pause_callback=pause_ai, on_describe_callback=describe_ai, on_shutdown_callback=shutdown_ai)
+    app.hardware_controls=hw
 
     def on_fall_detected() -> None:
         hw.alert_error()
