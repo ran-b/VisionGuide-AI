@@ -111,21 +111,22 @@ try: self._bus.close() —  yreleasi the I2C bus so other programs can use it.
                     if self.on_fall_callback is not None:
                         self.on_fall_callback() #yruni fonction li tb3th sout wl buzzer
 
+            #ken sensor m3wj bin 35 deg w 75deg  and mch m3wj l9odem/lteli and force mahouch ynagez wela tayh wela yor3ch
             tilted_down = (0.45 <= abs(ax) <= 0.88) and (0.35 <= abs(az) <= 0.85) and (0.85 <= total_g <= 1.20)
-            if tilted_down:
+            if tilted_down: #while yemchi tilted_down ynjm ykoun True for 1 reading and then False donc these counters ensure the tilt is intentional
                 stair_enter_count += 1
                 stair_exit_count = 0
             else:
                 stair_exit_count += 1
                 stair_enter_count = 0
 
-            if not self.is_stair_scan_mode and stair_enter_count >= 5:
+            if not self.is_stair_scan_mode and stair_enter_count >= 5: #ken stair mode off whoi mhabt raso f5reading  
                 self.is_stair_scan_mode = True
                 if (now - self._last_stair_alert) >= 5.0:
                     self._last_stair_alert = now
                     if self.on_stair_scan_callback is not None:
                         self.on_stair_scan_callback(True)
-            elif self.is_stair_scan_mode and stair_exit_count >= 6:
+            elif self.is_stair_scan_mode and stair_exit_count >= 6:#user haz raso wl stair mode on f 6 readings 
                 self.is_stair_scan_mode = False
                 if self.on_stair_scan_callback is not None:
                     self.on_stair_scan_callback(False)
