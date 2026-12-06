@@ -1,12 +1,11 @@
-"""Tkinter GUI and multi-thread orchestration module."""
 
 import threading
 import time
-import tkinter as tk
+import tkinter as tk #create desktop windows buttons...
 from typing import List, Optional
-import cv2
+import cv2 #cv w numpy for capturing nd recoloring
 import numpy as np
-from PIL import Image, ImageTk
+from PIL import Image, ImageTk #yconverti images into format tkinter bch ydisplayiha
 
 from audio.voice_manager import VoiceManager
 from camera.camera_manager import CameraManager
@@ -15,26 +14,15 @@ from position.position_estimator import PositionEstimator
 
 
 class AppInterface:
-    """Lightweight local interface controlling object detection, scene narration, and telemetry."""
-
-    def __init__(
-        self,
-        root: tk.Tk,
-        camera_manager: CameraManager,
-        detector: ObjectDetector,
-        position_estimator: PositionEstimator,
-        voice_manager: VoiceManager,
-    ) -> None:
-        self.root: tk.Tk = root
-        self.camera_manager: CameraManager = camera_manager
-        self.detector: ObjectDetector = detector
-        self.position_estimator: PositionEstimator = position_estimator
-        self.voice_manager: VoiceManager = voice_manager
-
-        self.vision_stop_event: threading.Event = threading.Event()
-        self.vision_thread: Optional[threading.Thread] = None
-        self.state_lock: threading.Lock = threading.Lock()
-
+    def __init__(self,root:tk.Tk,camera_manager:CameraManager,detector:ObjectDetector,position_estimator: PositionEstimator,voice_manager:VoiceManager,) -> None:
+        self.root:tk.Tk=root
+        self.camera_manager:CameraManager=camera_manager
+        self.detector:ObjectDetector=detector
+        self.position_estimator:PositionEstimator=position_estimator
+        self.voice_manager:VoiceManager=voice_manager
+        self.vision_stop_event:threading.Event=threading.Event()
+        self.vision_thread:Optional[threading.Thread]=None
+        self.state_lock:threading.Lock=threading.Lock() #lock it bch yreadich same var at once
         self.latest_frame: Optional[np.ndarray] = None
         self.latest_detections: List[Detection] = []
         self.latest_stairs_ahead: bool = False
@@ -43,18 +31,15 @@ class AppInterface:
             value=self.detector.get_confidence_threshold() * 100.0
         )
         self._photo_image: Optional[ImageTk.PhotoImage] = None
-
         self._build_ui()
         self.voice_manager.start()
         self.root.protocol("WM_DELETE_WINDOW", self.on_close)
         self._refresh_ui_loop()
-
     def _build_ui(self) -> None:
         """Builds high-contrast graphical controls."""
         self.root.title("VisionGuide AI -- Embedded Visual Assistance")
         self.root.configure(bg="#1E293B")
         self.root.resizable(False, False)
-
         header = tk.Label(
             self.root,
             text="VisionGuide AI -- Smart Spatial Visual Assistance",
@@ -167,11 +152,9 @@ class AppInterface:
         """Starts the video capture and AI inference thread."""
         if self.vision_thread is not None and self.vision_thread.is_alive():
             return
-
         self.vision_stop_event.clear()
         with self.state_lock:
             self.status_message = "Initializing camera and AI model..."
-
         self.vision_thread = threading.Thread(
             target=self._vision_loop,
             name="VisionLoopThread",
