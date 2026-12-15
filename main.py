@@ -1,6 +1,5 @@
 import time
 import tkinter as tk
-#importit mn files
 from audio.voice_manager import VoiceManager
 from camera.camera_manager import CameraManager
 from detection.object_detector import ObjectDetector
